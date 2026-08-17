@@ -760,6 +760,57 @@ static inline void ll_i2c_disable_it_uf(I2C_TypeDef *I2Cx)
     CLEAR_BIT(I2Cx->IER, I2C_IER_UFIE);
 }
 
+/**
+ * @brief Set the bus reset SCL cycle count (RCCR.RSTCYC[3:0]).
+ * @param[in] I2Cx   I2C instance pointer.
+ * @param[in] cycles SCL cycle count during bus reset.
+ */
+static inline void ll_i2c_set_bus_reset_cycles(I2C_TypeDef *I2Cx, uint32_t cycles)
+{
+    MODIFY_REG(I2Cx->RCCR, I2C_RCCR_RSTCYC,
+               MAKE_REG_VAL(cycles, I2C_RCCR_RSTCYC_Msk, I2C_RCCR_RSTCYC_Pos));
+}
+
+/**
+ * @brief Read the SDA pin level (BMR.SDA).
+ * @param[in] I2Cx I2C instance pointer.
+ * @return Non-zero when SDA is high.
+ */
+static inline uint32_t ll_i2c_get_sda_level(I2C_TypeDef *I2Cx)
+{
+    return READ_BIT(I2Cx->BMR, I2C_BMR_SDA) ? 1UL : 0UL;
+}
+
+/**
+ * @brief Read the SCL pin level (BMR.SCL).
+ * @param[in] I2Cx I2C instance pointer.
+ * @return Non-zero when SCL is high.
+ */
+static inline uint32_t ll_i2c_get_scl_level(I2C_TypeDef *I2Cx)
+{
+    return READ_BIT(I2Cx->BMR, I2C_BMR_SCL) ? 1UL : 0UL;
+}
+
+/**
+ * @brief Push a byte into the TX FIFO (FIFO.DATA).
+ * @param[in] I2Cx I2C instance pointer.
+ * @param[in] data Byte to send.
+ */
+static inline void ll_i2c_write_tx_data(I2C_TypeDef *I2Cx, uint8_t data)
+{
+    WRITE_REG(I2Cx->FIFO, data);
+}
+
+/**
+ * @brief Pop a byte from the RX FIFO (FIFO.DATA).
+ * @param[in] I2Cx I2C instance pointer.
+ * @return Received byte.
+ */
+static inline uint8_t ll_i2c_read_rx_data(I2C_TypeDef *I2Cx)
+{
+    return (uint8_t)READ_REG(I2Cx->FIFO);
+}
+
 #ifdef __cplusplus
 }
 #endif
