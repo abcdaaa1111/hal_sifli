@@ -512,6 +512,39 @@ static inline uint32_t ll_pmuc_is_lxt32_ready(PMUC_TypeDef *PMUCx)
 	return READ_BIT(PMUCx->LXT_CR, PMUC_LXT_CR_RDY);
 }
 
+/**
+ * @brief Configure and enable the LXT32 oscillator (LXT_CR) in one write.
+ * @param[in] PMUCx   PMUC instance pointer.
+ * @param[in] bm      Bias mode value (BM field).
+ * @param[in] amp_bm  Amplifier bias value (AMP_BM field).
+ * @param[in] cap_sel Capacitor select value (CAP_SEL field).
+ * @param[in] rsn     Reset-while-standby enable (1 bit).
+ */
+static inline void ll_pmuc_config_lxt32(PMUC_TypeDef *PMUCx, uint32_t bm,
+					uint32_t amp_bm, uint32_t cap_sel,
+					uint32_t rsn)
+{
+	uint32_t value;
+
+	value = MAKE_REG_VAL(bm, PMUC_LXT_CR_BM_Msk, PMUC_LXT_CR_BM_Pos) |
+		MAKE_REG_VAL(amp_bm, PMUC_LXT_CR_AMP_BM_Msk, PMUC_LXT_CR_AMP_BM_Pos) |
+		MAKE_REG_VAL(cap_sel, PMUC_LXT_CR_CAP_SEL_Msk, PMUC_LXT_CR_CAP_SEL_Pos) |
+		(rsn ? PMUC_LXT_CR_RSN : 0U) | PMUC_LXT_CR_EN;
+	MODIFY_REG(PMUCx->LXT_CR,
+		   PMUC_LXT_CR_EN | PMUC_LXT_CR_RSN | PMUC_LXT_CR_CAP_SEL |
+			   PMUC_LXT_CR_BM_Msk | PMUC_LXT_CR_AMP_BM_Msk,
+		   value);
+}
+
+/**
+ * @brief Disable the LXT32 oscillator clearing both EN and RSN (LXT_CR).
+ * @param[in] PMUCx PMUC instance pointer.
+ */
+static inline void ll_pmuc_disable_lxt32_rsn(PMUC_TypeDef *PMUCx)
+{
+	CLEAR_BIT(PMUCx->LXT_CR, PMUC_LXT_CR_EN | PMUC_LXT_CR_RSN);
+}
+
 /*==============================================================================
  * BUCK Converter
  *============================================================================*/

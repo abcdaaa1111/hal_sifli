@@ -203,6 +203,26 @@ static inline void ll_aes_reset(AES_ACC_TypeDef *AESx)
 }
 
 /**
+ * @brief Deassert the AES accelerator reset (COMMAND.AES_ACC_RESET = 0).
+ * @param[in] AESx AES instance pointer.
+ */
+static inline void ll_aes_release_reset(AES_ACC_TypeDef *AESx)
+{
+    CLEAR_BIT(AESx->COMMAND, AES_ACC_COMMAND_AES_ACC_RESET);
+}
+
+/**
+ * @brief Set the AES operation mode (encrypt/decrypt) in AES_SETTING.
+ * @param[in] AESx AES instance pointer.
+ * @param[in] enc  Non-zero for encrypt, zero for decrypt.
+ */
+static inline void ll_aes_set_op_mode(AES_ACC_TypeDef *AESx, uint32_t enc)
+{
+    MODIFY_REG(AESx->AES_SETTING, AES_ACC_AES_SETTING_AES_OP_MODE,
+               enc ? AES_ACC_AES_SETTING_AES_OP_MODE : 0UL);
+}
+
+/**
  * @brief Check BUSY flag.
  * @param[in] AESx AES instance pointer.
  * @return Non-zero when AES is busy.
@@ -306,6 +326,15 @@ static inline void ll_aes_hash_start(AES_ACC_TypeDef *AESx)
 static inline void ll_aes_hash_reset(AES_ACC_TypeDef *AESx)
 {
     SET_BIT(AESx->COMMAND, AES_ACC_COMMAND_HASH_RESET);
+}
+
+/**
+ * @brief Deassert the HASH accelerator reset (COMMAND.HASH_RESET = 0).
+ * @param[in] AESx AES instance pointer.
+ */
+static inline void ll_aes_hash_release_reset(AES_ACC_TypeDef *AESx)
+{
+    CLEAR_BIT(AESx->COMMAND, AES_ACC_COMMAND_HASH_RESET);
 }
 
 /**

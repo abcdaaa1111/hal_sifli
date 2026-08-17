@@ -761,6 +761,16 @@ static inline uint32_t ll_usart_get_mutex_id(USART_TypeDef *USARTx)
     return READ_BIT(USARTx->EXR, USART_EXR_ID) ? 1UL : 0UL;
 }
 
+/**
+ * @brief Read the aggregate interrupt/status register (ISR).
+ * @param[in] USARTx USART instance pointer.
+ * @return ISR register value.
+ */
+static inline uint32_t ll_usart_get_isr(USART_TypeDef *USARTx)
+{
+    return READ_REG(USARTx->ISR);
+}
+
 #ifdef __cplusplus
 }
 #endif
